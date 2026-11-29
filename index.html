@@ -248,6 +248,51 @@ textarea{width:100%;height:60%;box-sizing:border-box;border:1px solid var(--line
 .vrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #2e2e33}.vrow small{display:block;opacity:.6}.vrow b{text-align:right;min-width:0;overflow-wrap:anywhere}
 .vstick{position:sticky;bottom:0;padding:18px 24px 78px;background:linear-gradient(transparent,#161618 38%);text-align:center}
 .win .in{overflow-x:hidden}
+
+/* Unified sticky page header: full title at rest, circular back control while scrolling */
+.win .in .ph{
+  position:sticky;top:0;z-index:12;
+  box-sizing:border-box;width:100%;min-height:64px;
+  margin:0 0 18px;padding:10px 14px;
+  display:flex;align-items:center;gap:14px;
+  color:var(--pink);
+  border:1px solid color-mix(in srgb,var(--pink) 22%,transparent);
+  border-radius:20px;
+  background:color-mix(in srgb,var(--panel) 82%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(1.35);
+  backdrop-filter:blur(22px) saturate(1.35);
+  box-shadow:0 8px 24px #0002,inset 0 1px 0 #ffffff30;
+  transform-origin:left center;
+  transition:width .42s cubic-bezier(.2,.85,.25,1),min-height .42s cubic-bezier(.2,.85,.25,1),padding .42s cubic-bezier(.2,.85,.25,1),border-radius .42s cubic-bezier(.2,.85,.25,1),background .3s,box-shadow .3s;
+}
+.win .in .ph h2{
+  min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  margin:0;font-size:1.45rem;
+  opacity:1;transform:translateX(0);
+  transition:opacity .2s ease,transform .35s ease;
+}
+.win .in .ph .bk{
+  width:42px;height:42px;flex:none;align-items:center;justify-content:center;
+  padding:0;border-radius:50%;
+  transition:width .38s,height .38s,background .25s,transform .35s;
+}
+.win .in .ph .bk:active{transform:scale(.9)}
+.win .in .ph.compact{
+  width:48px;min-height:48px;height:48px;
+  padding:3px;border-radius:50%;
+  gap:0;background:color-mix(in srgb,var(--panel) 90%,transparent);
+  box-shadow:0 8px 24px #0004,inset 0 1px 0 #ffffff40;
+}
+.win .in .ph.compact h2{
+  width:0;max-width:0;opacity:0;transform:translateX(-8px);pointer-events:none;
+}
+.win .in .ph.compact .bk{
+  width:40px;height:40px;background:color-mix(in srgb,var(--pink) 8%,transparent);
+}
+@media(prefers-reduced-motion:reduce){
+ .win .in .ph,.win .in .ph h2,.win .in .ph .bk{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -859,6 +904,16 @@ else if(NSW){n.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1),opacit
 setTimeout(function(){NSW=false},80)});
 new MutationObserver(function(){ph.classList.add('themeanim');clearTimeout(TA);TA=setTimeout(function(){ph.classList.remove('themeanim')},650)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 lockEnter();
+
+// Keep the page title bar pinned on every vertically scrollable app screen.
+// As the user scrolls, it smoothly collapses to a round back-arrow control.
+document.addEventListener('scroll',function(e){
+  var sc=e.target;
+  if(!sc || !sc.classList || !sc.classList.contains('in')) return;
+  var head=sc.querySelector('.ph');
+  if(head) head.classList.toggle('compact',sc.scrollTop>34);
+},true);
+
 applyS();setTimeout(checkNote,4500);setInterval(checkNote,60000);reboot(null);
 })();
 </script>
