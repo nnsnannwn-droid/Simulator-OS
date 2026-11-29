@@ -778,7 +778,7 @@ ph.addEventListener('pointerup',function(e){
   if(S.navmode!=='gestures')return;
   var sens=Number(S.navsens==null?50:S.navsens),threshold=110-sens*.6;
   if(Math.abs(dx)<threshold&&Math.abs(dy)<threshold)return;
-  if(y>h-90&&dy<-threshold){if(e.target&&e.target.closest&&e.target.closest('#nav'))showRc();else goHome();return}
+  if(y>h-90&&dy<-threshold){if(e.target&&e.target.closest&&e.target.closest('#nav')&&barHeld)showRc();else goHome();return}
   if(x<24&&dx>threshold&&Math.abs(dy)<90){
     if(open&&open._in&&open._in.back&&open._in.back())return;
     if(open)close();else if(sOpen)setShade(false);else if(rOpen)hideRc();
