@@ -477,7 +477,7 @@ adv:['Дополнительные функции','star','#f59e0b','Жесты,
 
 care:['Обслуживание устройства','heart','#6366f1','Память, оптимизация','обслуживание память оптимизация очистка'],
 apps:['Приложения','grid','#3b82f6','Что показывать на главном','приложения главный экран скрыть'],
-gen:['Общие настройки','sliders','#6366f1','Дата, навигация, запуск, сброс','общие навигация кнопки жесты управление назад домой недавние сброс очистка перезапуск дата время запуск'],
+gen:['Общие настройки','sliders','#6366f1','Дата, навигационная панель, запуск, сброс','общие навигация навигационная панель кнопки жесты управление назад домой недавние сброс очистка перезапуск дата время запуск'],navpanel:['Навигационная панель','sliders','#3b82f6','Кнопки, жесты и другие параметры','навигационная панель кнопки жесты другие параметры'],navother:['Другие параметры','sliders','#3b82f6','Чувствительность распознавания жеста','другие параметры чувствительность жеста'],
 acc:['Специальные возможности','user','#22c55e','Текст, анимации','возможности текст анимации'],
 upd:['Обновление ПО','download','#3b82f6','','обновление версия'],
 guide:['Руководство пользователя','book','#f59e0b','Жесты и кнопки','руководство помощь жесты'],
@@ -526,7 +526,9 @@ care:function(){var tot=0;try{['bos-note','bos-mail','bos-c','bos-set'].forEach(
 return blk('<div class="sr"><span>Заряд<small>'+(CHG?'Заряжается':'Не заряжается')+'</small></span><b>'+BAT+'%</b></div><div class="sr"><span>Данные приложений<small>Заметки, почта, контакты, настройки</small></span><b>'+(tot/1024).toFixed(1)+' КБ</b></div><div class="sr"><span>Фото</span><b>'+PH.length+'</b></div><div class="sr"><span>Недавних приложений</span><b>'+RC.length+'</b></div>')+blk('<div class="sr"><span>Оптимизировать<small>Закрыть недавние, очистить уведомления и фото</small></span><button class="pbtn" data-opt="1">Запуск</button></div>')},
 apps:function(){return blk('<div class="sr" style="display:block"><span>Показывать на главном экране<small>Скрытые приложения остаются в каталоге</small></span></div>')+blk(apps.map(function(a){return '<div class="sr"><span style="display:flex;align-items:center;gap:12px"><i class="si" style="background:'+a.c+';width:34px;height:34px">'+I(a.e)+'</i>'+a.n+'</span><div class="sw'+(S.hid.indexOf(a.n)<0?' on':'')+'" data-hid="'+a.n+'"></div></div>'}).join(''))},
 backup:function(){return blk('<div class="sr" style="display:block"><span>Резервная копия<small>Настройки, заметки, почта и контакты в виде текста</small></span><textarea class="inp" id="bkt" style="height:130px;margin:12px 0 0" placeholder="Нажми «Создать» или вставь сюда копию и нажми «Восстановить»"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="pbtn" data-bk="make" style="flex:1">Создать</button><button class="pbtn" data-bk="copy" style="flex:1">Копировать</button><button class="pbtn" data-bk="restore" style="flex:1">Восстановить</button></div></div>')},
-gen:function(){return blk(hd('Навигация')+seg('navmode',[['buttons','Кнопки'],['gestures','Жесты']],S.navmode||'buttons'))+blk('<div class="sr" style="display:block"><b>Кнопки</b><small>На нижней панели доступны «Недавние», «Домой» и «Назад».</small></div><div class="sr" style="display:block"><b>Жесты</b><small>Свайп от левого края — Назад, от правого края — Недавние, свайп вверх снизу — Домой. Нижняя панель превращается в индикатор.</small></div>')+blk('<div class="sr"><span>Сейчас</span><b>'+new Date().toLocaleString('ru-RU')+'</b></div>'+sr('12-часовой формат','','h12',S.h12)+sr('Анимация запуска','Логотип при включении','boot',S.boot))+blk('<div class="sr"><span>Перезапустить телефон</span><button class="pbtn" data-rst="1">Перезапуск</button></div>')+blk('<div class="sr"><span>Сбросить настройки</span><button class="pbtn" data-act="reset">Сброс</button></div><div class="sr"><span>'+(wc?'Нажми ещё раз для удаления':'Очистить заметки, почту и контакты')+'</span><button class="pbtn" data-act="wipe">'+(wc?'Удалить':'Очистить')+'</button></div>')},
+gen:function(){return blk('<div class="sr" data-pg="navpanel" style="cursor:pointer"><span>Навигационная панель<small>Кнопки, жесты и другие параметры</small></span><b>›</b></div>')+blk('<div class="sr"><span>Сейчас</span><b>'+new Date().toLocaleString('ru-RU')+'</b></div>'+sr('12-часовой формат','','h12',S.h12)+sr('Анимация запуска','Логотип при включении','boot',S.boot))+blk('<div class="sr"><span>Перезапустить телефон</span><button class="pbtn" data-rst="1">Перезапуск</button></div>')+blk('<div class="sr"><span>Сбросить настройки</span><button class="pbtn" data-act="reset">Сброс</button></div><div class="sr"><span>'+(wc?'Нажми ещё раз для удаления':'Очистить заметки, почту и контакты')+'</span><button class="pbtn" data-act="wipe">'+(wc?'Удалить':'Очистить')+'</button></div>')},
+navpanel:function(){var active=S.navmode||'buttons';return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 14px">'+[['buttons','Кнопки'],['gestures','Навигационная панель']].map(function(a){return '<button data-navmode="'+a[0]+'" style="border:0;background:transparent;color:var(--text);padding:8px 4px;border-radius:18px;text-align:center"><div style="height:92px;border-radius:12px;background:#34373d;border:2px solid '+(active===a[0]?'var(--accent)':'transparent')+';display:flex;align-items:flex-end;justify-content:center;padding:10px;box-sizing:border-box"><div style="width:72%;height:4px;border-radius:9px;background:#aeb2ba;opacity:'+(a[0]==='gestures'?.9:.35)+'"></div></div><div style="font-size:13px;margin:10px 0 7px;color:'+(active===a[0]?'var(--accent)':'var(--muted)')+'">'+a[1]+'</div><span style="display:inline-block;width:17px;height:17px;border:2px solid '+(active===a[0]?'var(--accent)':'var(--muted)')+';border-radius:50%;box-sizing:border-box;'+(active===a[0]?'background:var(--accent);box-shadow:inset 0 0 0 4px var(--panel);':'')+'"></span></button>'}).join('')+'</div>'+blk('<div class="sr" data-pg="navother" style="cursor:pointer"><span>Другие параметры</span><b>›</b></div>')+blk('<div class="sr" style="display:block"><b>Кнопки</b><small>Три кнопки внизу экрана: «Недавние», «Домой» и «Назад».</small></div><div class="sr" style="display:block"><b>Навигационная панель</b><small>Свайп от края экрана — Назад или Недавние, свайп снизу вверх — Домой.</small></div>')},
+navother:function(){var v=Number(S.navsens==null?50:S.navsens);return blk(hd('Чувствительность распознавания жеста')+'<div style="padding:12px 10px 18px"><div style="display:flex;justify-content:space-between;color:var(--muted);margin:4px 0 14px"><span>Ниже</span><span>Выше</span></div><input type="range" min="0" max="100" step="1" value="'+v+'" data-navsens style="width:100%;accent-color:var(--accent)"><p style="color:var(--muted);line-height:1.45;margin:24px 0 0">Из-за чехла может быть сложно выполнять жесты у края экрана. В таком случае попробуйте повысить чувствительность их распознавания.</p><p style="color:var(--muted);line-height:1.45;margin:18px 0 0">Если вы иногда непреднамеренно выполняете жесты, попробуйте снизить чувствительность.</p></div>')},
 acc:function(){return blk(sr('Крупный текст','','big',S.big)+sr('Анимации','Отключи, чтобы убрать плавные переходы','anim',S.anim)+sr('Подписи под значками','','lbl',S.lbl))+blk(sr('Оттенки серого','','gray',S.gray)+sr('Инверсия цветов','','inv',S.inv)+sr('Высокий контраст','','con',S.con))+blk(sr('Озвучивать уведомления','Читать вслух','tts',S.tts))},
 dev:function(){var lg=LOG.slice(0,12).map(function(x){return '<div class="sr"><span style="font-size:.82rem">'+ex(x)+'</span></div>'}).join('');
 var st='';try{st=Object.keys(localStorage).map(function(k){return '<div class="sr"><span>'+ex(k)+'</span><b>'+((localStorage.getItem(k)||'').length/1024).toFixed(1)+' КБ</b></div>'}).join('')}catch(e){st='<div class="sr"><span>Хранилище недоступно</span></div>'}
@@ -610,13 +612,14 @@ var isu=!!UPG[pg];ph.classList.toggle('updpg',isu);ov.style.display=isu?'block':
 if(isu){pill.style.display='none';el.innerHTML='';ov.className='upg'+(chg?' pgin2':'');ov.innerHTML=UPG[pg]();return}
 pill.style.display=pg==='main'?'flex':'none';
 if(pg==='main')el.innerHTML=mainH();else el.innerHTML='<div class="ph"><button class="bk" data-back="1" aria-label="Назад">'+I('back')+'</button><h2>'+PG[pg][0]+'</h2></div>'+P[pg]()+(X[pg]?X[pg]():'')}
-el.back=function(){if(pg!=='main'){pg=(UPG[pg]&&pg!=='upd')?'upd':'main';um=false;draw();return true}return false};
+el.back=function(){if(pg!=='main'){pg=pg==='navother'?'navpanel':'main';um=false;draw();return true}return false};
 el.onclick=function(e){var t=e.target,x;
 if(t.closest('[data-back]')){pg='main';draw();return}
 if(x=t.closest('[data-pg]')){pg=x.dataset.pg;draw();el.scrollTop=0;return}
 if(x=t.closest('[data-k]')){var k=x.dataset.k;if(k==='dark')S.dark=!theme();else if(k==='air'){S.air=S.air?0:1;if(S.air){S.wf=0;S.bt=0}}else{S[k]=S[k]?0:1;if((k==='wf'||k==='bt')&&S[k])S.air=0}save();applyS();draw();return}
 if(x=t.closest('[data-sk]')){var kk=x.dataset.sk;S[kk]=kk==='shape'?x.dataset.sv:+x.dataset.sv;save();applyS();draw();return}
-if(x=t.closest('[data-navmode]')){S.navmode=x.dataset.navmode;save();applyS();draw();tip('Навигация',S.navmode==='gestures'?'Включено управление жестами':'Включены экранные кнопки');return}
+if(x=t.closest('[data-navmode]')){S.navmode=x.dataset.navmode;save();applyS();draw();tip('Навигационная панель',S.navmode==='gestures'?'Включено управление жестами':'Включены экранные кнопки');return}
+if(x=t.closest('[data-navsens]')){S.navsens=+x.dataset.navsens;save();return}
 if(x=t.closest('[data-md]')){var m2=x.dataset.md;if(S.mode===m2)modeOff();else modeOn(m2);save();applyS();renderV();draw();return}
 if(x=t.closest('[data-hid]')){var n2=x.dataset.hid,i2=S.hid.indexOf(n2);if(i2>=0)S.hid.splice(i2,1);else S.hid.push(n2);save();applyS();draw();return}
 if(x=t.closest('[data-nm]')){var nn=x.dataset.nm,ix=S.nmute.indexOf(nn);if(ix>=0)S.nmute.splice(ix,1);else S.nmute.push(nn);save();draw();return}
@@ -772,14 +775,15 @@ ph.addEventListener('pointerup',function(e){
   var dx=e.clientX-navStart.x,dy=e.clientY-navStart.y,x=navStart.x,y=navStart.y,w=navStart.w,h=navStart.h;
   navStart=null;
   if(S.navmode!=='gestures')return;
-  if(Math.abs(dx)<75&&Math.abs(dy)<75)return;
-  if(y>h-90&&dy<-75){goHome();return}
-  if(x<24&&dx>75&&Math.abs(dy)<90){
+  var sens=Number(S.navsens==null?50:S.navsens),threshold=110-sens*.6;
+  if(Math.abs(dx)<threshold&&Math.abs(dy)<threshold)return;
+  if(y>h-90&&dy<-threshold){goHome();return}
+  if(x<24&&dx>threshold&&Math.abs(dy)<90){
     if(open&&open._in&&open._in.back&&open._in.back())return;
     if(open)close();else if(sOpen)setShade(false);else if(rOpen)hideRc();
     return;
   }
-  if(x>w-24&&dx<-75&&Math.abs(dy)<90){
+  if(x>w-24&&dx<-threshold&&Math.abs(dy)<90){
     if(sOpen)setShade(false);
     if(!rOpen)showRc();
   }
